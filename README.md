@@ -50,6 +50,19 @@ close that message: the drive opens and the files are fine. The prompt most like
 scope disconnects to save a capture while the drive is mounted; on Linux, `fsck.vfat -n` reports only that flag
 and no real errors. Running the repair has not been tested; if you do run it, copy your CSV files off first.
 
+### Early units (shipped with stock firmware 1.0.0)
+
+This firmware was developed on a unit running the stock 2.0.x firmware. Early units that shipped with stock
+firmware 1.0.0 may store their factory calibration in a different format. If so, the scope shows
+"No factory cal" at power-on and a red `!` in the top bar, and the trace may sit off zero. The calibration is
+not erased: this firmware only reads FNIRSI's calibration page and never writes it, and going back to stock
+brings it back.
+
+Until that format is supported, run **auto-zero** once (short the probe tip to its ground clip, long-press
+Auto). It measures the offsets on every range, saves them, and the `!` goes away. If you have such a unit,
+please flash the `caldump` test app (`fw/apps/caldump`, built with `make -C fw APP=caldump`), which shows the raw
+calibration page on screen, and post a photo in an issue so the format can be added.
+
 ### Going back to stock
 
 Download the stock firmware from FNIRSI's website and install it the same way (update button + Power, copy

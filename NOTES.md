@@ -283,3 +283,11 @@ Scope app, probe on the generator output (50 kHz, 3.0 Vpp), checked over USB fra
   that, the drive opens and the files show up cleanly. Likely cause: the FAT12 "volume dirty" flag (boot sector
   byte 0x25, bit 0), which Linux's `fsck.vfat -n` also reported earlier as the only issue. Not yet verified on
   the current volume; the repair was not run.
+
+## Early units with stock firmware 1.0.0 (2026-12-03, report from a blog)
+
+- A user with an early unit (stock firmware 1.0.0) reported that after switching to a firmware based on this
+  one, the factory calibration "disappeared" (mysku.club blog post 109429, 26 Nov 2026). This firmware never
+  writes 0x08006000, so the likely cause is a different calibration format/location on 1.0.0-era units that
+  `cal_parse` does not recognise (fallback to defaults, "No factory cal", red `!`). Not verified: needs a
+  `caldump` photo from such a unit. Workaround: auto-zero. README has a section on it.
